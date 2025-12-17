@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: cca2consumer
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVER}
+    consumer:
+      group-id: image-consumer-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      properties:
+        max.poll.records: ${KAFKA_MAX_POLL_RECORDS}
+        session.timeout.ms: 15000
+        heartbeat.interval.ms: 3000
+    listener:
+      ack-mode: manual
+  mongodb:
+    uri: ${MONGO_URL}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
